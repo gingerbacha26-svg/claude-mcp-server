@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: claude-mcp-server
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: node server.mjs
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
